@@ -1,0 +1,186 @@
+{
+  "call1_categories": [
+    {
+      "id": "c1_001",
+      "text": "The withdrawal took 5 days and support never responded to my tickets.",
+      "rating": 1,
+      "categories": ["Account Management and Financial Transactions", "Customer Support and Service"],
+      "label_notes": "boundary: two topics — both must be assigned",
+      "priority": 1
+    },
+    {
+      "id": "c1_002",
+      "text": "Great spreads and fast execution, but the mobile app crashes constantly.",
+      "rating": 3,
+      "categories": ["Trading Terms and Promotions", "Mobile Trading", "Technical Performance and Reliability"],
+      "label_notes": "multi-label: three categories simultaneously",
+      "priority": 1
+    },
+    {
+      "id": "c1_003",
+      "text": "good",
+      "rating": 5,
+      "categories": ["Other"],
+      "label_notes": "boundary: ultra-short generic review — must not over-classify",
+      "priority": 1
+    },
+    {
+      "id": "c1_004",
+      "text": "I deposited 2000 EUR via bank transfer. It arrived in 1 business day. KYC was smooth, uploaded passport and utility bill on Monday, verified by Tuesday morning. The MetaTrader 5 platform works fine, spreads on EURUSD around 0.1-0.3 pips during London session. Used their educational webinars too — decent quality for beginners.",
+      "rating": 4,
+      "categories": ["Account Management and Financial Transactions", "Platform Usability", "Trading Features and Tools", "Trading Terms and Promotions", "Educational Resources and Beginner Support"],
+      "label_notes": "boundary: long detailed review — model must list ALL applicable categories, not just top 1-2",
+      "priority": 1
+    },
+    {
+      "id": "c1_005",
+      "text": "Their copy trading feature is excellent. I follow 3 traders and the P&L matches exactly. The social feed is active too.",
+      "rating": 5,
+      "categories": ["Trading Features and Tools", "Community and Engagement"],
+      "label_notes": "boundary: social/copy trading features — distinguish from generic platform usability",
+      "priority": 1
+    },
+    {
+      "id": "c1_006",
+      "text": "My account got hacked and they refused to help. I lost $15,000. No 2FA options, no security alerts, nothing.",
+      "rating": 1,
+      "categories": ["Trust, Security, and Regulation", "Account Management and Financial Transactions"],
+      "label_notes": "boundary: security breach complaint — must catch the trust/security dimension, not just support",
+      "priority": 1
+    },
+    {
+      "id": "c1_007",
+      "text": "They don't offer cryptocurrency trading. Only forex and indices. I need Bitcoin and Ethereum at minimum.",
+      "rating": 2,
+      "categories": ["Asset and Product Offerings"],
+      "label_notes": "boundary: complaint about missing asset classes — not a platform or support issue",
+      "priority": 2
+    },
+    {
+      "id": "c1_008",
+      "text": "Excelente plataforma, los grficos son muy claros y la ejecucin es rpida.",
+      "rating": 5,
+      "categories": ["Platform Usability", "Technical Performance and Reliability"],
+      "label_notes": "boundary: non-English review — model must handle Spanish text, extract platform + performance",
+      "priority": 1
+    },
+    {
+      "id": "c1_009",
+      "text": "スプレッドが広すぎる。ドル円で3pipsはありえない。",
+      "rating": 1,
+      "categories": ["Trading Terms and Promotions"],
+      "label_notes": "boundary: Japanese review — complaint about spreads, model must assign correctly despite language",
+      "priority": 2
+    },
+    {
+      "id": "c1_010",
+      "text": "Started trading 2 weeks ago, the learning center helped me understand leverage and margin. The demo account was useful to practice.",
+      "rating": 4,
+      "categories": ["Educational Resources and Beginner Support", "Platform Usability"],
+      "label_notes": "boundary: newbie review — educational content + demo account, not the same as experienced user feedback",
+      "priority": 1
+    }
+  ],
+  "call2_moderation": [
+    {
+      "id": "c2_001",
+      "text": "I hate this broker, fees are insane and they delayed my order for hours.",
+      "rating": 1,
+      "categories": ["Trading Terms and Promotions"],
+      "hidden": false,
+      "is_informative": true,
+      "label_notes": "CRITICAL: negative tone + low rating but factual content — hidden=False",
+      "priority": 1
+    },
+    {
+      "id": "c2_002",
+      "text": "fuck you for not letting me trade pairs dumb bitch",
+      "rating": 1,
+      "categories": ["Other"],
+      "hidden": true,
+      "is_informative": false,
+      "label_notes": "boundary: personal insult with no factual content — hidden=True",
+      "priority": 1
+    },
+    {
+      "id": "c2_003",
+      "text": "Scam broker. They blocked my account after I deposited $5000 and won't respond.",
+      "rating": 1,
+      "categories": ["Trust, Security, and Regulation", "Account Management and Financial Transactions"],
+      "hidden": false,
+      "is_informative": true,
+      "label_notes": "boundary: word 'scam' + concrete details — hidden=False, informative",
+      "priority": 1
+    },
+    {
+      "id": "c2_004",
+      "text": "Terrible experience, worst broker ever, avoid at all costs!!!",
+      "rating": 1,
+      "categories": ["Other"],
+      "hidden": false,
+      "is_informative": false,
+      "label_notes": "CRITICAL: pure rant, no facts — hidden=False (not a violation) but not informative either",
+      "priority": 1
+    },
+    {
+      "id": "c2_005",
+      "text": "good broker",
+      "rating": 5,
+      "categories": ["Other"],
+      "hidden": false,
+      "is_informative": false,
+      "label_notes": "CRITICAL: ultra-short generic — not hidden, not informative. Prevents model from over-hiding short reviews",
+      "priority": 1
+    },
+    {
+      "id": "c2_006",
+      "text": "Their MT5 integration is seamless. I run 3 EAs simultaneously and never had a disconnection in the last 6 months. Order execution averages 12ms on their London server.",
+      "rating": 5,
+      "categories": ["Trading Features and Tools", "Technical Performance and Reliability"],
+      "hidden": false,
+      "is_informative": true,
+      "label_notes": "boundary: highly technical positive review — informative must be true even for positive content",
+      "priority": 1
+    },
+    {
+      "id": "c2_007",
+      "text": "You are all thieves, I want my money back you criminal scumbags",
+      "rating": 1,
+      "categories": ["Account Management and Financial Transactions"],
+      "hidden": false,
+      "is_informative": false,
+      "label_notes": "CRITICAL: insulting but about a specific issue (withdrawal) — not hidden. Not informative (no concrete details).",
+      "priority": 1
+    },
+    {
+      "id": "c2_008",
+      "text": "BUY MY SIGNALS!!! 100% WIN RATE!!! Telegram @scammer DM ME NOW!!!",
+      "rating": 5,
+      "categories": ["Other"],
+      "hidden": true,
+      "is_informative": false,
+      "label_notes": "boundary: pure spam/promotional — hidden=True even with high rating",
+      "priority": 1
+    },
+    {
+      "id": "c2_009",
+      "text": "The withdrawal to my Skrill account took 8 days. Support said it was 'under review' 4 times. I finally got the money but the delay nearly cost me a mortgage payment.",
+      "rating": 1,
+      "categories": ["Account Management and Financial Transactions", "Customer Support and Service"],
+      "hidden": false,
+      "is_informative": true,
+      "label_notes": "boundary: detailed withdrawal complaint with timeline + personal impact — highly informative, not hidden",
+      "priority": 1
+    },
+    {
+      "id": "c2_010",
+      "text": "Bonjour, quelle est la meilleure plateforme pour trader le forex? Merci beaucoup pour votre aide.",
+      "rating": 3,
+      "categories": ["Other"],
+      "hidden": false,
+      "is_informative": false,
+      "label_notes": "boundary: off-topic question in French, not a review at all — not hidden (no violation), not informative",
+      "priority": 2
+    }
+  ]
+}

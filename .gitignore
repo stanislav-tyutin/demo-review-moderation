@@ -1,0 +1,9 @@
+.env
+.idea/
+.python-version
+__pycache__/
+*.pyc
+data/**
+!data/**/.keep
+!data/few_shots.json
+!data/moderator_feedback.json

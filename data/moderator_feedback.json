@@ -1,0 +1,98 @@
+[
+  {
+    "id": "fb_001",
+    "timestamp": "2024-01-15T10:23:00Z",
+    "review": {
+      "text": "Worst broker I ever used. Money disappeared from my account after withdrawal request.",
+      "rating": 1,
+      "locale": "en"
+    },
+    "system_prediction": {
+      "categories": ["Customer Support and Service"],
+      "hidden": false,
+      "is_informative": true,
+      "hidden_confidence": 0.61,
+      "informative_confidence": 0.78
+    },
+    "moderator_decision": {
+      "categories": ["Trust, Security, and Regulation", "Account Management and Financial Transactions"],
+      "hidden": false,
+      "is_informative": true
+    },
+    "was_override": true,
+    "error_type": "wrong_category",
+    "notes": "System missed fraud/trust angle; correct category was Trust"
+  },
+  {
+    "id": "fb_002",
+    "timestamp": "2024-01-16T14:05:00Z",
+    "review": {
+      "text": "great platform overall",
+      "rating": 5,
+      "locale": "en"
+    },
+    "system_prediction": {
+      "categories": ["Platform Usability"],
+      "hidden": false,
+      "is_informative": false,
+      "hidden_confidence": 0.90,
+      "informative_confidence": 0.85
+    },
+    "moderator_decision": {
+      "categories": ["Platform Usability"],
+      "hidden": false,
+      "is_informative": false
+    },
+    "was_override": false,
+    "error_type": "correct",
+    "notes": null
+  },
+  {
+    "id": "fb_003",
+    "timestamp": "2024-01-18T09:12:00Z",
+    "review": {
+      "text": "The leverage they offer is absolutely ridiculous. 1:500 is gambling, not trading. Regulatory red flag.",
+      "rating": 1,
+      "locale": "en"
+    },
+    "system_prediction": {
+      "categories": ["Trading Terms and Promotions"],
+      "hidden": true,
+      "is_informative": false,
+      "hidden_confidence": 0.55,
+      "informative_confidence": 0.62
+    },
+    "moderator_decision": {
+      "categories": ["Trust, Security, and Regulation", "Trading Terms and Promotions"],
+      "hidden": false,
+      "is_informative": true
+    },
+    "was_override": true,
+    "error_type": "missed_hidden",
+    "notes": "System wrongly hid a legitimate regulation complaint; emotional tone confused with personal attack"
+  },
+  {
+    "id": "fb_004",
+    "timestamp": "2024-01-20T16:45:00Z",
+    "review": {
+      "text": "I opened a cent account with $10 just to test. The mobile app was confusing at first but after a week I figured out the chart tools. Decent for beginners.",
+      "rating": 3,
+      "locale": "en"
+    },
+    "system_prediction": {
+      "categories": ["Platform Usability"],
+      "hidden": false,
+      "is_informative": false,
+      "hidden_confidence": 0.88,
+      "informative_confidence": 0.42
+    },
+    "moderator_decision": {
+      "categories": ["Platform Usability", "Mobile Trading", "Educational Resources and Beginner Support"],
+      "hidden": false,
+      "is_informative": true
+    },
+    "was_override": true,
+    "error_type": "wrong_informative",
+    "notes": "Review describes specific experience and learning curve — should be informative"
+  }
+]
