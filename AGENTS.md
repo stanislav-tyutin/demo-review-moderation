@@ -20,6 +20,7 @@ Requires `OPENROUTER_API_KEY` in `.env` for the moderation pipeline.
 |---|---|
 | `python main.py` | Batch moderation — loads `data/external/test_dataset.csv` (300 reviews), processes one by one, compares against ground truth, prints session summary on Ctrl+C |
 | `python live.py` | Interactive moderation — prompts for rating + text, runs full pipeline, prints result, loops until Ctrl+C |
+| `python evaluate.py` | Train/test split (200 test) on `reviews_with_embeddings.parquet`, runs pipeline on all test reviews, prints accuracy metrics and pipeline statistics → `data/processed/evaluation_results.json` |
 
 ### EDA (`src/eda/`)
 
@@ -63,6 +64,7 @@ data/
 ├── processed/
 │   ├── reviews_with_embeddings.parquet # 127,479 reviews (768-dim)
 │   ├── reviews_with_embeddings_test.parquet
+│   ├── evaluation_results.json        # 200-review evaluation output
 │   └── plots/
 ├── few_shots.json                     # 10 call1 + 10 call2 boundary examples
 ├── moderator_feedback.json            # 4 feedback entries (3 overrides)

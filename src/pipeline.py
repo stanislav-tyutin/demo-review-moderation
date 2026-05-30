@@ -11,13 +11,13 @@ import config
 
 
 class Pipeline:
-    def __init__(self):
+    def __init__(self, knn_df=None):
         self._init_log("Initialising pipeline")
         self._init_log("Loading embedding model... " + config.EMBEDDING_MODEL)
         preprocessing._get_model()
 
         self.knn_index = knn.KNNIndex()
-        self.knn_index.build()
+        self.knn_index.build(knn_df)
 
         self._init_log("Loading few-shots...")
         f1 = few_shots.build_few_shots("call1", [], max_total=config.FEW_SHOT_MAX_TOTAL)

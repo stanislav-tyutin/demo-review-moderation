@@ -7,3 +7,4 @@ data/**
 !data/**/.keep
 !data/few_shots.json
 !data/moderator_feedback.json
+data/processed/evaluation_results.json

@@ -14,9 +14,12 @@ class KNNIndex:
         self._index: NearestNeighbors | None = None
         self._metadata: list[dict] = []
 
-    def build(self):
-        print("[INIT] Building KNN index...      loading reviews_with_embeddings.parquet")
-        df = pd.read_parquet(config.EMBEDDINGS_PATH)
+    def build(self, df: pd.DataFrame | None = None):
+        if df is not None:
+            print("[INIT] Building KNN index...      using provided DataFrame")
+        else:
+            print("[INIT] Building KNN index...      loading reviews_with_embeddings.parquet")
+            df = pd.read_parquet(config.EMBEDDINGS_PATH)
 
         df = df[
             df["is_informative"].notna()
