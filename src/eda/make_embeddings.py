@@ -11,6 +11,10 @@ import torch
 from sentence_transformers import SentenceTransformer
 from tqdm.auto import tqdm
 
+from src.masker import mask_broker_names
+
+import config
+
 DATA_DIR = Path("data/external")
 OUTPUT_DIR = Path("data/processed")
 EMBEDDING_MODEL = "paraphrase-multilingual-mpnet-base-v2"
@@ -31,7 +35,7 @@ def load_reviews(path: Path) -> list[dict]:
                 {
                     "id": r["id"],
                     "rating": r["rating"],
-                    "text": r["text"],
+                    "text": mask_broker_names(r["text"]) if config.MASK_BROKER_NAMES else r["text"],
                     "locale": r["locale"],
                     "hidden": r.get("hidden", False),
                     "is_informative": bool(r.get("is_informative")),

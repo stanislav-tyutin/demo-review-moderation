@@ -164,14 +164,14 @@ def main():
             knn_used_count += 1
         if stage == "llm":
             llm_count += 1
-            c1c = result.get("call1_confidence")
+            c1c = result.get("call1_hidden_confidence")
             if isinstance(c1c, (int, float)):
                 call1_confs.append(float(c1c))
             pi = result.get("probability_informative")
             if isinstance(pi, (int, float)):
                 prob_infs.append(float(pi))
-            c1c = result.get("call1_confidence")
-            if c1c is not None and float(c1c) == 0.0:
+            c2c = result.get("call2_categories_confidence")
+            if c2c is not None and float(c2c) == 0.0:
                 llm_parse_failures += 1
 
         checked_inf += 1
@@ -285,7 +285,7 @@ def main():
 
         if call1_confs:
             arr = np.array(call1_confs)
-            print(f"\n  LLM call1 confidence: avg={arr.mean():.3f}  median={np.median(arr):.3f}  "
+            print(f"\n  LLM call1 hidden confidence: avg={arr.mean():.3f}  median={np.median(arr):.3f}  "
                   f"min={arr.min():.3f}  max={arr.max():.3f}")
         if prob_infs:
             arr = np.array(prob_infs)

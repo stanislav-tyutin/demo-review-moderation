@@ -24,12 +24,12 @@ def print_result(result: dict):
         used = result.get("knn_neighbors_used", False)
         extra = " (neighbors included in few-shot)" if used else " (below 0.9 \u2014 neighbors excluded from few-shot)"
         print(f"  \u25b8 knn         confidence=0.0  best_sim={fmt_num(best_sim, 3)}{extra}")
-        print(f"  \u25b8 llm_call1   {result.get('categories', [])}  conf={fmt_num(result.get('call1_confidence', '?'))}")
-        prob_hide = result.get('probability_hide')
-        prob_inf = result.get('probability_informative')
-        ph_str = fmt_num(prob_hide) if prob_hide is not None else '?'
-        pi_str = fmt_num(prob_inf) if prob_inf is not None else '?'
-        print(f"  \u25b8 llm_call2   hidden={result.get('hidden')}  is_informative={result.get('is_informative')}  p_hide={ph_str}  p_inf={pi_str}")
+        ph_str = fmt_num(result.get('probability_hide'))
+        print(f"  \u25b8 llm_call1   hidden={result.get('hidden')}  p_hide={ph_str}")
+        cats_conf = result.get('call2_categories_confidence', '?')
+        cats_conf_str = fmt_num(cats_conf) if cats_conf is not None else '?'
+        pi_str = fmt_num(result.get('probability_informative'))
+        print(f"  \u25b8 llm_call2   {result.get('categories', [])}  is_informative={result.get('is_informative')}  cat_conf={cats_conf_str}  p_inf={pi_str}")
 
     print()
     print(f"  \u250c{'─' * 50}\u2510")

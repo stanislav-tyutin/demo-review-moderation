@@ -219,14 +219,15 @@ def main():
         elif result.get("exit_stage") == "knn":
             pass
         else:
-            c1_conf_val = result.get('call1_confidence', '?')
-            c1_conf_str = f"{c1_conf_val:.2f}" if isinstance(c1_conf_val, float) else str(c1_conf_val)
-            print(f"  \u25b8 llm_call1   {result.get('categories', [])}  conf={c1_conf_str}")
+            hidden = result.get('hidden')
             ph = result.get('probability_hide')
-            pi = result.get('probability_informative')
             ph_str = f"{ph:.2f}" if isinstance(ph, float) else str(ph)
+            print(f"  \u25b8 llm_call1   hidden={hidden}  p_hide={ph_str}")
+            c2_cat_conf = result.get('call2_categories_confidence', '?')
+            c2_cat_str = f"{c2_cat_conf:.2f}" if isinstance(c2_cat_conf, float) else str(c2_cat_conf)
+            pi = result.get('probability_informative')
             pi_str = f"{pi:.2f}" if isinstance(pi, float) else str(pi)
-            print(f"  \u25b8 llm_call2   hidden={result.get('hidden')}  is_informative={result.get('is_informative')}  p_hide={ph_str}  p_inf={pi_str}")
+            print(f"  \u25b8 llm_call2   {result.get('categories', [])}  is_informative={result.get('is_informative')}  cat_conf={c2_cat_str}  p_inf={pi_str}")
 
         print()
         print(f"  \u250c{'─' * 50}\u2510")

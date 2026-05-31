@@ -32,7 +32,7 @@ def build_few_shots(call: str, knn_neighbors: list[dict], max_total: int = 8) ->
     shots = _load_few_shots()
     feedback = _load_feedback()
 
-    key = "call1_categories" if call == "call1" else "call2_moderation"
+    key = "call1_hidden" if call == "call1" else "call2_informative_categories"
     anchors = shots.get(key, [])
 
     result = []
@@ -48,15 +48,15 @@ def build_few_shots(call: str, knn_neighbors: list[dict], max_total: int = 8) ->
             "id": fb["id"],
             "text": review["text"],
             "rating": int(review["rating"]),
-            "categories": dec["categories"],
             "priority": 1,
             "source": "feedback",
         }
-        if key == "call2_moderation":
+        if call == "call1":
             example["hidden"] = dec["hidden"]
-            example["is_informative"] = dec["is_informative"]
             example["label_notes"] = fb.get("notes") or f"type: {fb.get('error_type', '')}"
         else:
+            example["categories"] = dec["categories"]
+            example["is_informative"] = dec["is_informative"]
             example["label_notes"] = f"type: {fb.get('error_type', '')}"
         result.append(example)
 
@@ -65,12 +65,13 @@ def build_few_shots(call: str, knn_neighbors: list[dict], max_total: int = 8) ->
             "id": f"knn_{len(result)}",
             "text": nb["text"],
             "rating": nb["rating"],
-            "categories": nb["categories"],
             "priority": 3,
             "source": "knn",
         }
-        if key == "call2_moderation":
+        if call == "call1":
             example["hidden"] = nb["hidden"]
+        else:
+            example["categories"] = nb["categories"]
             example["is_informative"] = nb["is_informative"]
         result.append(example)
 
@@ -87,7 +88,7 @@ def build_few_shots(call: str, knn_neighbors: list[dict], max_total: int = 8) ->
         else:
             result.pop()
 
-    if key == "call2_moderation":
+    if call == "call1":
         negative_hidden_false = [
             ex for ex in result
             if not ex.get("hidden", True)
@@ -116,25 +117,26 @@ def format_few_shots(examples: list[dict], call: str) -> str:
     for i, ex in enumerate(examples, 1):
         text = ex.get("text", "")
         rating = ex.get("rating", "?")
-        categories = ", ".join(ex.get("categories", []))
 
         if call == "call1":
+            hidden = ex.get("hidden")
+            reason = ex.get("label_notes", "")
             parts.append(
                 f"Example {i}:\n"
                 f"Text: \"{text}\"\n"
                 f"Rating: {rating}\n"
-                f"\u2192 Categories: [{categories}]"
+                f"\u2192 Hidden: {str(hidden).lower()}\n"
+                f"  Reason: {reason}"
             )
         else:
-            hidden = ex.get("hidden")
+            categories = ", ".join(ex.get("categories", []))
             informative = ex.get("is_informative")
             reason = ex.get("label_notes", "")
             parts.append(
                 f"Example {i}:\n"
                 f"Text: \"{text}\"\n"
                 f"Rating: {rating}\n"
-                f"Categories: [{categories}]\n"
-                f"\u2192 Hidden: {str(hidden).lower()}\n"
+                f"\u2192 Categories: [{categories}]\n"
                 f"\u2192 Informative: {str(informative).lower()}\n"
                 f"  Reason: {reason}"
             )

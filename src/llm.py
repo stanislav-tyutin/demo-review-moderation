@@ -8,23 +8,7 @@ import config
 
 CATEGORIES_LIST = "\n".join(f"- {c}" for c in config.CATEGORIES)
 
-CALL1_SYSTEM = f"""You are a broker review moderator. Assign one or more categories to the review.
-
-Available categories:
-{CATEGORIES_LIST}
-
-Rules:
-- Assign ALL relevant categories (multi-label is allowed and expected)
-- If no specific category applies, use "Other"
-- Base your decision on the content, not the rating
-- Short generic reviews with no specifics → assign "Other"
-- Do NOT invent categories outside the list
-
-Respond ONLY with a valid JSON object, no other text:
-{{"categories": ["Category1", "Category2"], "confidence": 0.87, "reasoning": "brief explanation in 1-2 sentences"}}"""
-
-CALL2_SYSTEM = """You are a broker review moderator. Decide whether the review should be hidden
-and whether it is informative.
+CALL1_SYSTEM = """You are a broker review moderator. Decide whether the review should be hidden.
 
 HIDE (hidden=true) ONLY IF the review contains:
 - Direct personal insults aimed at a specific person
@@ -37,21 +21,35 @@ DO NOT hide reviews that:
 - Use words like "scam", "fraud", "terrible" in the context of a factual complaint
 - Have a low rating but describe a real experience
 
+Respond ONLY with a valid JSON object, no other text:
+{"hidden": false, "probability_hide": 0.91, "reasoning": "brief explanation"}"""
+
+CALL2_SYSTEM = f"""You are a broker review moderator. Decide whether the review is informative and assign categories.
+
 INFORMATIVE (is_informative=true) IF the review contains:
 - Specific facts: amounts, timeframes, process steps, named features
 - A concrete personal experience (not just a general impression)
 - Comparison, contrast, or actionable detail
 
 NOT informative (is_informative=false):
-- Mentions a feature by name without any concrete detail 
+- Mentions a feature by name without any concrete detail
   ("good mobile app", "fast execution", "nice UI")
 - Generic praise even if a specific product area is named
 - Categories assigned to a review do NOT imply it is informative
+- Generic praise/criticism, one-word reviews, vague impressions
 
-NOT informative: generic praise/criticism, one-word reviews, vague impressions.
+Available categories:
+{CATEGORIES_LIST}
+
+Category rules:
+- Assign ALL relevant categories (multi-label is allowed and expected)
+- If no specific category applies, use "Other"
+- Base your decision on the content, not the rating
+- Short generic reviews with no specifics → assign "Other"
+- Do NOT invent categories outside the list
 
 Respond ONLY with a valid JSON object, no other text:
-{"hidden": false, "is_informative": true, "probability_hide": 0.91, "probability_informative": 0.78, "reasoning": "brief explanation"}"""
+{{"categories": ["Category1", "Category2"], "is_informative": true, "probability_informative": 0.78, "confidence": 0.87, "reasoning": "brief explanation"}}"""
 
 
 def _get_client() -> OpenAI:
@@ -71,7 +69,7 @@ def _extract_json(text: str) -> dict | None:
     return None
 
 
-def call1_categories(text_clean: str, rating: int, lang: str, few_shots_formatted: str) -> dict:
+def call1_hidden(text_clean: str, rating: int, lang: str, few_shots_formatted: str) -> dict:
     client = _get_client()
     user_message = f"""{few_shots_formatted}
 
@@ -84,21 +82,21 @@ Language: {lang}"""
         client=client,
         system=CALL1_SYSTEM,
         user_message=user_message,
-        call_name="categories",
+        call_name="hidden",
         fallback={
-            "categories": ["Other"],
-            "confidence": 0.0,
+            "hidden": False,
+            "probability_hide": 0.5,
             "reasoning": "parse failure",
         },
         default_confidence=0.5,
     )
 
 
-def call2_moderation(
+def call2_informative_categories(
     text_clean: str,
     rating: int,
     lang: str,
-    categories: list[str],
+    hidden: bool,
     few_shots_formatted: str,
 ) -> dict:
     client = _get_client()
@@ -108,18 +106,18 @@ Now classify this review:
 Text: "{text_clean}"
 Rating: {rating}
 Language: {lang}
-Categories already assigned: {categories}"""
+Decision to hide: {hidden}"""
 
     return _call_llm(
         client=client,
         system=CALL2_SYSTEM,
         user_message=user_message,
-        call_name="moderation",
+        call_name="informative_categories",
         fallback={
-            "hidden": False,
+            "categories": ["Other"],
             "is_informative": False,
-            "probability_hide": 0.5,
             "probability_informative": 0.5,
+            "confidence": 0.0,
             "reasoning": "parse failure",
         },
         default_confidence=0.5,
@@ -168,17 +166,15 @@ def _call_llm(
                 else:
                     result["categories"] = ["Other"]
 
-            if call_name == "categories":
+            if call_name == "hidden":
+                result["hidden"] = bool(result.get("hidden", fallback["hidden"]))
+                result["probability_hide"] = float(result.get("probability_hide", 0.5))
+            else:
+                result["is_informative"] = bool(result.get("is_informative", fallback["is_informative"]))
+                result["probability_informative"] = float(result.get("probability_informative", 0.5))
                 if "confidence" not in parsed:
                     result["confidence"] = default_confidence
                 result["confidence"] = float(result.get("confidence", default_confidence))
-            else:
-                for key in ("hidden", "is_informative"):
-                    if key not in result:
-                        result[key] = fallback[key]
-                    result[key] = bool(result[key])
-                for key in ("probability_hide", "probability_informative"):
-                    result[key] = float(result.get(key, 0.5))
 
             result["raw_response"] = raw_response
             result["retry_used"] = attempt > 0

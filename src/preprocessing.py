@@ -5,6 +5,7 @@ from langdetect import detect, LangDetectException
 from sentence_transformers import SentenceTransformer
 
 import config
+from src import masker
 
 _model = None
 
@@ -20,6 +21,8 @@ def sanitize(text: str) -> str:
     text = re.sub(r"<[^>]+>", "", text)
     text = text.strip()
     text = re.sub(r"\s+", " ", text)
+    if config.MASK_BROKER_NAMES:
+        text = masker.mask_broker_names(text)
     if len(text) > 2000:
         text = text[:2000]
     return text

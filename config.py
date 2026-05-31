@@ -26,6 +26,10 @@ EMBEDDINGS_PATH = f"{DATA_DIR}/processed/reviews_with_embeddings.parquet"
 FEW_SHOTS_PATH = f"{DATA_DIR}/few_shots.json"
 FEEDBACK_PATH = f"{DATA_DIR}/moderator_feedback.json"
 
+BROKERS_LIST_PATH = f"{DATA_DIR}/external/brokers_list.txt"
+BROKER_MASK_PLACEHOLDER = "[BROKER]"
+MASK_BROKER_NAMES = False
+
 CATEGORIES = [
     "Platform Usability",
     "Technical Performance and Reliability",

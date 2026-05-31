@@ -85,14 +85,14 @@ class Pipeline:
         fw_call1_text = few_shots.format_few_shots(fw_call1, "call1")
 
         try:
-            call1_result = llm.call1_categories(
+            call1_result = llm.call1_hidden(
                 preproc["text_clean"], preproc["rating"], preproc["lang"], fw_call1_text
             )
         except Exception as e:
             self._step_log("llm_call1", f"ERROR: {e}")
             call1_result = {
-                "categories": ["Other"],
-                "confidence": 0.0,
+                "hidden": False,
+                "probability_hide": 0.5,
                 "reasoning": str(e),
                 "raw_response": str(e),
                 "retry_used": False,
@@ -102,20 +102,20 @@ class Pipeline:
         fw_call2_text = few_shots.format_few_shots(fw_call2, "call2")
 
         try:
-            call2_result = llm.call2_moderation(
+            call2_result = llm.call2_informative_categories(
                 preproc["text_clean"],
                 preproc["rating"],
                 preproc["lang"],
-                call1_result["categories"],
+                call1_result["hidden"],
                 fw_call2_text,
             )
         except Exception as e:
             self._step_log("llm_call2", f"ERROR: {e}")
             call2_result = {
-                "hidden": False,
+                "categories": ["Other"],
                 "is_informative": False,
-                "probability_hide": 0.5,
                 "probability_informative": 0.5,
+                "confidence": 0.0,
                 "reasoning": str(e),
                 "raw_response": str(e),
                 "retry_used": False,
